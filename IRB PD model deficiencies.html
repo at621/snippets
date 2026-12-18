@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRB PD model deficiencies</title>
+<meta name="claude:search" content="A3 landscape reference sheet on typical deficiencies of IRB probability-of-default models. Eight blocks, each a cluster of deficiencies such as unsound calibration, missing margin of conservatism or weak risk differentiation. Each block describes the kinds of deficiency and lists real supervisory findings from ECB and EBA publications, with a few from the PRA. Dense printable poster with a severity table and a source key, viewed fitted to width or at actual size. Also a cheat sheet or one-pager on PD model findings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: one white A3 landscape sheet. Header band = title block + five patterns behind the findings. Body = 4 x 2 ruled grid, one cluster of deficiencies per cell (kinds of deficiency, real findings). Bottom band = severity table, EBA benchmarking, source key. Petrol filled tags mark ECB, amber outlined tags mark EBA, grey outlined tags mark the PRA. */
+:root{color-scheme:light;--paper:#FFFFFF;--ink:#16212B;--ink-2:#44525E;--tint:#EDF2F3;--sup:#0E5A68;--sup-tint:#E2EEF0;--con:#8A4B08;--stage:#D5DBE0;
+--head:"IBM Plex Sans","Segoe UI",Arial,sans-serif;--body:"IBM Plex Sans Condensed","Arial Narrow","Liberation Sans Narrow",Arial,sans-serif}
+html,body{margin:0;background:var(--stage);color:var(--ink);font-family:var(--body)}
+*{box-sizing:border-box}
+ul,ol{margin:0;padding:0;list-style:none}
+p{margin:0}
+button:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@page{size:A3 landscape;margin:0}
+@media print{html,body{background:#fff}.bar{display:none!important}.stage{padding:0!important;overflow:visible!important}.scaler{width:auto!important;height:auto!important}.sheet{transform:none!important;box-shadow:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 16px;background:#16212B;color:#fff;font:500 14px/1.3 var(--body)}
+.bar strong{font:600 15px/1.2 var(--head);margin-right:auto}
+.bar span{color:#C9D3DA}
+.bar button{font:600 13px/1 var(--body);color:#fff;background:transparent;border:1px solid #7E8C97;padding:9px 12px;cursor:pointer}
+.bar button[aria-pressed="true"]{background:#fff;color:#16212B;border-color:#fff}
+.stage{padding:16px;overflow:auto}
+.scaler{margin:0 auto}
+</style>
+<div class="bar">
+  <strong>IRB PD model deficiencies</strong>
+  <span>A3 landscape. For print, set margins to none and switch on background graphics.</span>
+  <button type="button" id="fit" aria-pressed="true">Fit to width</button>
+  <button type="button" id="actual" aria-pressed="false">Actual size</button>
+</div>
+
+<div class="stage" id="stage"><div class="scaler" id="scaler">
+
+<style>
+.sheet{width:420mm;height:297mm;padding:7mm;background:var(--paper);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:4mm;font:400 9.2pt/1.28 var(--body);overflow:hidden;transform-origin:0 0;box-shadow:0 2px 18px rgba(22,33,43,.25);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lab{display:block;font:700 7.1pt/1 var(--body);letter-spacing:.09em;text-transform:uppercase;margin-bottom:1.1mm}
+.t{display:inline-block;font:600 6.9pt/1 var(--body);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;vertical-align:.1em;margin-left:.5mm}
+.t.s{background:var(--sup);color:#fff;padding:.55mm 1.1mm .5mm}
+.t.e{border:.25mm solid var(--con);color:var(--con);background:#fff;padding:.3mm .9mm .25mm}
+.t.u{border:.25mm dashed var(--ink-2);color:var(--ink-2);background:#fff;padding:.3mm .9mm .25mm}
+</style>
+<main class="sheet" id="sheet">
+
+<style>
+.top{display:grid;grid-template-columns:150mm minmax(0,1fr);gap:5mm}
+.title{background:var(--sup);color:#fff;padding:3mm 4.5mm 3.2mm;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font:700 7pt/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:#CFE6EA}
+h1{margin:1.7mm 0 0;font:700 19.5pt/1.05 var(--head);letter-spacing:-.012em;white-space:nowrap}
+.gen-wrap{border-top:.9mm solid var(--ink);padding-top:1.6mm}
+.gen{counter-reset:g;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 4mm}
+.gen li{position:relative;padding-left:5mm;font-size:9pt;line-height:1.26}
+.gen li.p{counter-increment:g}
+.gen li.p::before{content:counter(g);position:absolute;left:0;top:-.15mm;font:700 10.5pt/1.2 var(--head);color:var(--sup)}
+.gen li b{display:block}
+</style>
+<header class="top">
+  <div class="title">
+    <p class="eyebrow">Real supervisory findings, grouped by kind of deficiency</p>
+    <h1>Typical deficiencies of IRB PD models</h1>
+  </div>
+  <div class="gen-wrap">
+    <span class="lab">Five patterns behind most findings</span>
+    <ol class="gen">
+      <li class="p"><b>Analysis missing.</b> A required analysis was never done.</li>
+      <li class="p"><b>Choice not justified.</b> A period, weighting or assumption lacks evidence.</li>
+      <li class="p"><b>Calculation wrong.</b> Default rates or averages are counted incorrectly.</li>
+      <li class="p"><b>Framework missing.</b> No process for deficiencies and MoC, or for overrides.</li>
+      <li class="p"><b>Foundations weak.</b> Data quality and default identification are deficient.</li>
+    </ol>
+  </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4mm 4.6mm;min-height:0}
+.card{display:flex;flex-direction:column;gap:1.5mm;border-top:.9mm solid var(--ink);padding-top:1.4mm;min-height:0}
+.card header{display:flex;gap:2.2mm;align-items:baseline}
+.card .n{font:700 17pt/1 var(--head);color:var(--sup)}
+.card h2{margin:0;font:600 11pt/1.14 var(--head)}
+.kind{background:var(--sup-tint);padding:1.5mm 2.2mm 1.7mm}
+.kind .lab{color:var(--sup)}
+.kind p{font-weight:500}
+.ex ul{display:flex;flex-direction:column;gap:.85mm}
+.ex li{position:relative;padding-left:2.7mm}
+.ex li::before{content:"";position:absolute;left:0;top:.6em;width:1.3mm;height:.35mm;background:currentColor}
+.ex .lab{border-bottom:.25mm solid var(--ink-2);padding-bottom:.8mm}
+.ex .none{color:var(--ink-2);font-style:italic}
+</style>
+<div class="grid">
+
+  <section class="card">
+    <header><span class="n">1</span><h2>Long-run average and calibration not sound</h2></header>
+    <div class="kind"><span class="lab">Kinds of deficiency</span><p>The period behind the long-run average is too short, too benign or not justified. The average is calculated or weighted wrongly. PDs are not aligned with it at grade or segment level, or not recalibrated in time.</p></div>
+    <div class="ex"><span class="lab">Recent findings · 2021–2026</span><ul>
+      <li>The period chosen to represent the likely range of variability of default rates was improperly justified or inadequate in many cases. <span class="t s">ECB NL 2023</span></li>
+      <li>Some PD reductions came from recalibrations that moved the default window towards more favourable years. <span class="t e">EBA 2022</span></li>
+      <li>Across banks, PDs follow default experience only weakly: for mortgages, two groups of banks differ by 20 basis points in default rate but by 2 in PD. <span class="t e">EBA 2024</span></li>
+      <li>In a back-test of SME corporate grades for 2017–2024, 13.4% had default rates significantly above their PD (about 3% when correlation is allowed for). <span class="t e">EBA SP</span></li>
+    </ul></div>
+    <div class="ex"><span class="lab">Earlier findings · 2017–2019</span><ul>
+      <li>In about 40% of retail and SME models the period for the long-run average was not properly justified or not appropriate, often at high severity. A similar share had findings on the calibration method. <span class="t s">ECB TRIM</span></li>
+      <li>Example: the long-run average was computed from pooled defaults and not as the average of yearly default rates, giving 2.7% where 3.1% was correct. <span class="t s">ECB TRIM</span></li>
+      <li>Low-default models: several were not recalibrated after 2008–09, and the weighting of years was unwarranted. <span class="t s">ECB TRIM</span></li>
+    </ul></div>
+  </section>
+
+  <section class="card">
+    <header><span class="n">2</span><h2>Deficiencies not identified, MoC missing</h2></header>
+    <div class="kind"><span class="lab">Kinds of deficiency</span><p>No systematic process identifies deficiencies in data and methods. Known deficiencies are neither corrected nor covered by a MoC. The MoC is hidden in conservative assumptions, or its level is not justified.</p></div>
+    <div class="ex"><span class="lab">Recent findings · 2021–2026</span><ul>
+      <li>Banks now have a framework to identify deficiencies and apply a MoC, but the way the MoC is calculated differs widely and is not always appropriate. <span class="t s">ECB NL 2023</span></li>
+      <li>MoC practice diverges: MoCs and add-ons explain 14% (corporates) to 30% (SME retail) of the dispersion of PDs between banks. <span class="t e">EBA 2024</span></li>
+      <li>A MoC was used to cover fundamental deficiencies in data or method where the root cause should have been fixed. <span class="t u">PRA 2024</span></li>
+    </ul></div>
+    <div class="ex"><span class="lab">Earlier findings · 2017–2019</span><ul>
+      <li>Only about 40% of retail and SME models and 23% of low-default models added an explicit MoC to the PD. The others relied on implicit conservatism or had none. <span class="t s">ECB TRIM</span></li>
+      <li>Most findings concerned an inappropriate level of conservatism and a missing framework to identify deficiencies and quantify the related MoC. <span class="t s">ECB TRIM</span></li>
+      <li>20% of PD models in the EBA survey had no MoC at all. <span class="t e">EBA 2017</span></li>
+      <li>Banks with the largest unexplained shortfalls against peers lacked a well-defined MoC framework. <span class="t e">EBA 2019</span></li>
+    </ul></div>
+  </section>
+
+  <section class="card">
+    <header><span class="n">3</span><h2>Risk differentiation too weak</h2></header>
+    <div class="kind"><span class="lab">Kinds of deficiency</span><p>The model separates good from bad borrowers too weakly. Grades are not homogeneous (different risks share a grade) or not heterogeneous (neighbouring grades show the same default risk). Risk drivers are missing, or the model is used outside its scope.</p></div>
+    <div class="ex"><span class="lab">Recent findings · 2021–2026</span><ul>
+      <li>Models seemed to miss the change in risk in construction and transport during the pandemic, a sign of missing risk drivers. <span class="t e">EBA 2021</span></li>
+      <li>One PD model covered companies with and without an external rating, although their risk drivers differ. <span class="t u">PRA 2024</span></li>
+    </ul></div>
+    <div class="ex"><span class="lab">Earlier findings · 2017–2019</span><ul>
+      <li>More than half of the retail and SME models had findings on low discriminatory power or on inappropriate homogeneity or heterogeneity of grades, many at high severity. <span class="t s">ECB TRIM</span></li>
+      <li>Most retail and SME banks had made no homogeneity analysis, or an inappropriate one. Low-default institutions generally made none. <span class="t s">ECB TRIM</span></li>
+      <li>Low-default models: the number of grades was not justified where grades held few obligors. <span class="t s">ECB TRIM</span></li>
+      <li>Relevant risk drivers were not considered, or grades were not appropriately defined. <span class="t s">ECB 2019</span></li>
+      <li>The range of application of a model was not defined appropriately or not respected in practice. <span class="t s">ECB TRIM</span></li>
+      <li>Banks with the largest unexplained shortfalls had not checked homogeneity at grade level. <span class="t e">EBA 2019</span></li>
+    </ul></div>
+  </section>
+
+  <section class="card">
+    <header><span class="n">4</span><h2>Defaults identified or counted wrongly</h2></header>
+    <div class="kind"><span class="lab">Kinds of deficiency</span><p>The default definition is implemented incorrectly, so defaults are missed or recorded late. The default history is not comparable over time. The one-year default rate counts the wrong obligors in numerator or denominator.</p></div>
+    <div class="ex"><span class="lab">Recent findings · 2021–2026</span><ul>
+      <li>Banks struggle to identify unlikely-to-pay defaults: the triggers are of poor quality and poorly implemented. <span class="t s">ECB AR 2025</span></li>
+      <li>Credit risk inspections found weaknesses in the proper identification of forborne and defaulted loans. <span class="t s">ECB AR 2024</span></li>
+      <li>All banks now use the new default definition, yet its technical implementation still shows deficiencies. <span class="t s">ECB NL 2023</span></li>
+    </ul></div>
+    <div class="ex"><span class="lab">Earlier findings · 2017–2019</span><ul>
+      <li>Findings on the technical implementation of the default definition affected the majority of on-site investigations. <span class="t s">ECB 2019</span></li>
+      <li>One-year default rates had errors in numerator and denominator, a bias from obligors with several facilities, and unrated obligors left out. <span class="t s">ECB TRIM</span></li>
+      <li>In some cases PDs were assigned at a more aggregated level than the level at which defaults were counted. <span class="t s">ECB TRIM</span></li>
+      <li>The default definition was not representative across the historical period. In one example, obligors without any commitment were counted in the default rate. <span class="t s">ECB TRIM</span></li>
+      <li>18% of PD models in the EBA survey used a default definition that differs from the CRR definition. <span class="t e">EBA 2017</span></li>
+    </ul></div>
+  </section>
+
+  <section class="card">
+    <header><span class="n">5</span><h2>Data not representative or of poor quality</h2></header>
+    <div class="kind"><span class="lab">Kinds of deficiency</span><p>The data used to build or calibrate the model do not represent the current portfolio, for example after a change in default definition, lending standards or borrower mix. External or pooled data are used without a check that they fit the bank’s own borrowers. Data quality is not managed.</p></div>
+    <div class="ex"><span class="lab">Recent findings · 2021–2026</span><ul>
+      <li>The calibration sample was not representative of the portfolio, so the average PD drifted below the long-run average. <span class="t u">PRA 2024</span></li>
+      <li>Data quality remains a concern despite new frameworks, in particular data quality processes and documentation. <span class="t s">ECB NL 2023</span> <span class="t s">ECB AR 2022</span></li>
+    </ul></div>
+    <div class="ex"><span class="lab">Earlier findings · 2017–2019</span><ul>
+      <li>Where low-default models used external or pooled data, 57% had no adequate representativeness analysis and only half checked that the default definition was consistent. <span class="t s">ECB TRIM</span></li>
+      <li>Low-default models showed broad non-compliance with the representativeness requirements, especially for external data. <span class="t s">ECB TRIM</span></li>
+      <li>Where an explicit MoC existed, it covered a lack of representativeness in only about a quarter of cases. <span class="t s">ECB TRIM</span></li>
+      <li>Where credit quality had improved, older default rates no longer represented the portfolio. <span class="t e">EBA 2019</span></li>
+      <li>At every institution investigated, data quality management had gaps such as unclear data ownership or missing quality metrics. <span class="t s">ECB 2019</span></li>
+    </ul></div>
+  </section>
+
+  <section class="card">
+    <header><span class="n">6</span><h2>Human judgement without control</h2></header>
+    <div class="kind"><span class="lab">Kinds of deficiency</span><p>Model ratings are overridden without clear criteria, limits or monitoring. Support from a parent company, or a third-party rating, is recognised on judgement alone. Exposures with no rating or an outdated rating get no conservative treatment.</p></div>
+    <div class="ex"><span class="lab">Recent findings · 2021–2026</span><p class="none">No detailed description published. The rating assignment process was a main topic of severe procedural findings in 2025, see the table on the right.</p></div>
+    <div class="ex"><span class="lab">Earlier findings · 2017–2019</span><ul>
+      <li>Low-default models: 35% of institutions had no framework to monitor overrides, 53% set no maximum override rate, 32% did not compare model performance before and after overrides. <span class="t s">ECB TRIM</span></li>
+      <li>Limits on overrides were incomplete or insufficient. <span class="t s">ECB TRIM</span></li>
+      <li>Rating assignment was flawed or applied inconsistently, often because procedures were imprecise or undocumented. <span class="t s">ECB TRIM</span></li>
+      <li>Where the rating of a parent or another third party was used, the strength of support was mostly judged by experts and not derived from data. <span class="t s">ECB TRIM</span></li>
+      <li>Of 55 institutions with follow-up issues on general topics, 25% did not monitor unrated exposures and outdated ratings, and 20% had no specific treatment for them. <span class="t s">ECB 2019</span></li>
+    </ul></div>
+  </section>
+
+  <section class="card">
+    <header><span class="n">7</span><h2>Rating behaviour over the cycle not understood</h2></header>
+    <div class="kind"><span class="lab">Kinds of deficiency</span><p>The bank has not analysed how its ratings move with the economic cycle. The time horizon of a rating is not defined. The calibration method does not fit the way ratings behave, so PDs are more volatile, or slower to react, than the bank can explain.</p></div>
+    <div class="ex"><span class="lab">Recent findings · 2021–2026</span><ul>
+      <li>In some retail portfolios PDs have risen less than default rates since 2022, a possible loss of conservatism. <span class="t e">EBA 2025</span></li>
+      <li>Dynamic re-estimation combined with manual optimisation produced volatile PDs. <span class="t u">PRA 2024</span></li>
+      <li>Recalibrations in 2020 may have built the long decline in default rates since 2013–14 into the PDs. <span class="t e">EBA 2021</span></li>
+    </ul></div>
+    <div class="ex"><span class="lab">Earlier findings · 2017–2019</span><ul>
+      <li>The main finding was a lack of analysis of how grade assignment dynamics affect risk quantification and the volatility of capital requirements. <span class="t s">ECB TRIM</span></li>
+      <li>24% of institutions had not defined a time horizon for grade assignment. Only 39% had validated their PD method against grade assignment dynamics. <span class="t s">ECB TRIM</span></li>
+    </ul></div>
+  </section>
+
+  <section class="card evid">
+    <header><h2>Evidence base</h2></header>
+    <div>
+      <span class="lab">Main topics of findings in ECB model investigations</span>
+      <table class="sev">
+        <thead><tr><th scope="col">Period</th><th scope="col">PD findings mainly on</th><th scope="col">Other findings mainly on</th></tr></thead>
+        <tbody>
+          <tr><td><b>2017–19</b><br>67% of retail and SME reviews had a severe PD finding</td><td>Risk differentiation, long-run average period, MoC framework</td><td>Data quality, IT infrastructure, default definition</td></tr>
+          <tr><td><b>2021–22</b><br>A third of findings severe</td><td>Long-run average calculation and MoC</td><td>Data quality processes and documentation</td></tr>
+          <tr><td><b>2023</b><br>About a third severe</td><td>Risk quantification and structure of the rating system</td><td>IT infrastructure and definition of default</td></tr>
+          <tr><td><b>2024</b><br>About a third severe</td><td>Risk quantification and calculation of the MoC</td><td>IT infrastructure and definition of default</td></tr>
+          <tr><td><b>2025</b><br>Almost half severe</td><td>Risk quantification and structure of the rating system</td><td>IT infrastructure, documentation, rating assignment</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <span class="lab">Source key</span>
+      <ul class="keys">
+        <li><span class="t s">ECB TRIM</span>TRIM project report, Apr 2021 (investigations 2017–19)</li>
+        <li><span class="t s">ECB 2019</span>Letter to banks on TRIM outcomes, Apr 2019</li>
+        <li><span class="t s">ECB AR 2022–2025</span>Annual Report on supervisory activities</li>
+        <li><span class="t s">ECB NL 2023</span>Supervision Newsletter, Aug 2023</li>
+        <li><span class="t e">EBA 2017</span>Report on IRB modelling practices, Nov 2017</li>
+        <li><span class="t e">EBA 2019–2025</span>Credit risk benchmarking report of that year</li>
+        <li><span class="t e">EBA SP</span>Staff Paper 24, backtesting of PD models, Apr 2026</li>
+        <li><span class="t u">PRA 2024</span>PRA (UK), IRB wholesale roundtable, Jul 2024</li>
+      </ul>
+      <p class="fn">Table: ECB TRIM and ECB 2019, then the ECB AR and NL of the years shown. Recent ECB publications give less detail than TRIM. Percentages refer to the models or institutions reviewed. Compiled December 2026; check originals.</p>
+    </div>
+  </section>
+
+</div>
+
+<style>
+.evid{background:var(--tint);border-top-color:var(--ink-2);padding:1.4mm 2.4mm 2mm;gap:2.2mm}
+.evid h2{font-size:11pt}
+.sev{width:100%;border-collapse:collapse;table-layout:fixed;font-size:7.8pt;line-height:1.2}
+.sev th{font:700 6.9pt/1.15 var(--body);letter-spacing:.05em;text-transform:uppercase;text-align:left;vertical-align:bottom;color:var(--ink-2);padding:0 1.6mm .8mm 0;border-bottom:.25mm solid var(--ink-2)}
+.sev td{vertical-align:top;padding:.6mm 1.6mm .6mm 0;border-bottom:.25mm solid #C2CED4}
+.sev tr:last-child td{border-bottom:0}
+.sev th:first-child{width:30%}
+.fn{font-size:7.5pt;line-height:1.25;color:var(--ink-2);margin-top:1.2mm}
+.keys{display:flex;flex-direction:column;gap:.5mm;font-size:7.8pt;line-height:1.24}
+.keys .t{margin:0 .8mm 0 0;vertical-align:baseline;padding-top:.3mm;padding-bottom:.25mm}
+</style>
+
+</main>
+</div></div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage'),scaler=document.getElementById('scaler'),sheet=document.getElementById('sheet');
+  var bFit=document.getElementById('fit'),bAct=document.getElementById('actual'),mode='fit';
+  function apply(){
+    var w=sheet.offsetWidth,h=sheet.offsetHeight,s=1;
+    if(mode==='fit'){s=Math.min(1,(stage.clientWidth-32)/w);}
+    sheet.style.transform=s===1?'none':'scale('+s+')';
+    scaler.style.width=(w*s)+'px';scaler.style.height=(h*s)+'px';
+    bFit.setAttribute('aria-pressed',mode==='fit');bAct.setAttribute('aria-pressed',mode==='actual');
+  }
+  bFit.addEventListener('click',function(){mode='fit';apply();});
+  bAct.addEventListener('click',function(){mode='actual';apply();});
+  window.addEventListener('resize',apply);
+  window.addEventListener('beforeprint',function(){sheet.style.transform='none';});
+  window.addEventListener('afterprint',apply);
+  apply();
+})();
+</script>
+</body>
+</html>
